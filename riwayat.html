@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riwayat - MedMinder</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .history-title {
+            margin-bottom: 10px;
+        }
+
+        .btn-danger {
+            background: #ff6b9d;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 18px;
+            transition: 0.25s;
+        }
+
+        .btn-danger:hover {
+            background: #ff4f8c;
+            transform: translateY(-2px);
+        }
+
+        #riwayatList .history-card {
+            border-left: 5px solid #ffb3d6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <div class="sidebar" data-include="sidebar"></div>
+
+    <div class="content">
+
+        <h1 class="header-title history-title">Riwayat</h1>
+
+        <!-- Tombol hapus riwayat -->
+        <button class="btn-danger" onclick="clearHistory()">Hapus Semua Riwayat 🗑️</button>
+
+        <!-- List riwayat muncul di sini -->
+        <div id="riwayatList"></div>
+
+    </div>
+
+</div>
+
+<script src="scripts/includeSidebar.js"></script>
+<script src="scripts/meds.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tambah Obat - MedMinder</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .form-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            max-width: 450px;
+        }
+
+        .form-card label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .form-card input,
+        .form-card select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        #timeInputs label {
+            margin-top: 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="sidebar" data-include="sidebar"></div>
+
+    <div class="content">
+        <h1 class="header-title">Tambah Obat</h1>
+
+        <form id="formTambahObat" class="form-card">
+
+            <label>Nama Obat:</label>
+            <input type="text" name="name" required>
+
+            <label>Dosis:</label>
+            <input type="text" name="dosage" required>
+
+            <label>Frekuensi (per hari):</label>
+            <select id="frequency" name="frequency" required>
+                <option value="1">1× sehari</option>
+                <option value="2">2× sehari</option>
+                <option value="3">3× sehari</option>
+            </select>
+
+            <!-- Tempat input jam -->
+            <div id="timeInputs"></div>
+
+            <label>Durasi (hari):</label>
+            <select name="duration" required>
+                <option value="3">3 hari</option>
+                <option value="5">5 hari</option>
+                <option value="7">7 hari</option>
+            </select>
+
+            <button class="btn-primary btn" type="submit">Simpan</button>
+        </form>
+
+    </div>
+</div>
+
+<script src="scripts/includeSidebar.js"></script>
+<script src="scripts/meds.js"></script>
+
+<!-- SCRIPT UNTUK BUAT DROPDOWN JAM -->
+<script>
+function createTimeDropdown(name) {
+    const select = document.createElement("select");
+    select.name = name;
+    select.required = true;
+    select.style.marginBottom = "10px";
+
+    for (let h = 0; h < 24; h++) {
+        for (let m of ["00", "30"]) {
+            let time = String(h).padStart(2, "0") + ":" + m;
+            const opt = document.createElement("option");
+            opt.value = time;
+            opt.textContent = time;
+            select.appendChild(opt);
+        }
+    }
+    return select;
+}
+
+function updateTimeInputs() {
+    const freq = parseInt(document.getElementById("frequency").value);
+    const container = document.getElementById("timeInputs");
+    container.innerHTML = "";
+
+    for (let i = 1; i <= freq; i++) {
+        const label = document.createElement("label");
+        label.textContent = `Jam minum ke-${i}:`;
+        container.appendChild(label);
+
+        const dropdown = createTimeDropdown("time" + i);
+        container.appendChild(dropdown);
+    }
+}
+
+document.getElementById("frequency").addEventListener("change", updateTimeInputs);
+updateTimeInputs(); // Default load
+</script>
+
+</body>
+</html>

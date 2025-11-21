@@ -1,0 +1,283 @@
+/* ============================================================
+   GLOBAL STYLE — Pink & Blue Aesthetic
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #FDEAFF;
+    display: flex;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar {
+    width: 220px;
+    background: #FFD6EC;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 20px;
+    box-shadow: 4px 0 12px rgba(0,0,0,0.08);
+}
+
+.sidebar-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #D63384;
+}
+
+/* Sidebar menu items */
+.menu-item {
+    display: block;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    text-decoration: none;
+    background: #fff;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid #f5c2df;
+    transition: 0.25s;
+}
+
+.menu-item:hover {
+    background: #ffe7f3;
+    color: #D63384;
+    transform: translateX(5px);
+}
+
+.menu-item.active {
+    background: #ffcbec;
+    border-color: #ff9fd3;
+    color: white;
+}
+
+/* ============================================================
+   CONTENT AREA
+   ============================================================ */
+
+.content {
+    margin-left: 240px;
+    padding: 35px;
+    width: calc(100% - 240px);
+}
+
+.header-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #C2187A;
+    margin-bottom: 10px;
+}
+
+.header-sub {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.09);
+}
+
+.med-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.med-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.pill-icon {
+    font-size: 35px;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: #FF8DCB;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #ff6ebc;
+}
+
+.btn-secondary {
+    background: #CDE8FF;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #B4D9FF;
+}
+
+/* ============================================================
+   FORM CARD (Tambah Obat & Profil)
+   ============================================================ */
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    max-width: 450px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #AA0F68;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #FFBEE6;
+    outline: none;
+    margin-bottom: 8px;
+    background: #fff;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: #FF80C8;
+}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+
+.history-card {
+    padding: 15px;
+    border-left: 6px solid #FF6FC1;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.history-card h3 {
+    margin-bottom: 6px;
+    color: #C2187A;
+}
+
+/* ============================================================
+   MOOD
+   ============================================================ */
+
+.mood-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mood-emoji span {
+    font-size: 28px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mood-emoji span:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   EMPTY MESSAGE
+   ============================================================ */
+
+.noMed {
+    font-size: 15px;
+    padding: 12px;
+    color: #777;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .content {
+        margin-left: 190px;
+        padding: 20px;
+    }
+
+    .header-title {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 500px) {
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .med-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .med-right {
+        align-self: flex-end;
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Mood - MedMinder</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .mood-page {
+      padding: 20px;
+    }
+
+    .mood-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    .mood-sub {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .mood-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 25px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border: 2px solid #ffd6e8;
+    }
+
+    .mood-option {
+      cursor: pointer;
+      text-align: center;
+      padding: 10px;
+      border-radius: 15px;
+      transition: 0.22s ease;
+      width: 70px;
+    }
+
+    .mood-option:hover {
+      background: #ffe6ef;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 4px 12px rgba(255,182,193,0.4);
+    }
+
+    .mood-option span {
+      font-size: 42px;
+      display: block;
+    }
+
+    .mood-label {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <div class="sidebar" data-include="sidebar"></div>
+
+    <div class="content mood-page">
+
+      <div class="mood-title">Pilih Mood Kamu Hari Ini</div>
+      <div class="mood-sub">Klik salah satu emoji untuk menyimpan mood kamu 💗</div>
+
+      <div class="mood-grid">
+
+        <div class="mood-option" data-value="senang">
+          <span>😊</span>
+          <div class="mood-label">Senang</div>
+        </div>
+
+        <div class="mood-option" data-value="normal">
+          <span>🙂</span>
+          <div class="mood-label">Normal</div>
+        </div>
+
+        <div class="mood-option" data-value="biasa">
+          <span>😐</span>
+          <div class="mood-label">Biasa</div>
+        </div>
+
+        <div class="mood-option" data-value="sedih">
+          <span>😞</span>
+          <div class="mood-label">Sedih</div>
+        </div>
+
+        <div class="mood-option" data-value="stress">
+          <span>😢</span>
+          <div class="mood-label">Stres</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <script src="scripts/includeSidebar.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const messages = {
+        senang: "Senangnya kamu bahagia hari ini! Tetap semangat ya 💗",
+        normal: "Semoga harimu lancar sepanjang hari 💛",
+        biasa: "Hari yang biasa itu oke banget kok 💙",
+        sedih: "Nggak apa-apa sedih sedikit... Kamu kuat 💕",
+        stress: "Istirahat sebentar ya, kamu perlu tenang 🤍"
+      };
+
+      const moods = document.querySelectorAll(".mood-option");
+
+      moods.forEach(m => {
+        m.addEventListener("click", () => {
+          const selected = m.dataset.value;
+
+          // Simpan mood hari ini
+          localStorage.setItem("todayMood", selected);
+
+          // Pesan penyemangat
+          alert(messages[selected] || "Mood tersimpan 💗");
+
+          // Arahkan balik ke home
+          window.location.href = "home.html";
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>

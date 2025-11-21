@@ -1,0 +1,71 @@
+<div class="sidebar-content">
+
+    <h2 class="brand">MedMinder</h2>
+
+    <nav class="menu">
+        <a href="home.html" class="menu-item">🏠 Home</a>
+        <a href="tambah.html" class="menu-item">➕ Tambah Obat</a>
+        <a href="riwayat.html" class="menu-item">📜 Riwayat</a>
+        <a href="profil.html" class="menu-item">👤 Profil</a>
+    </nav>
+
+</div>
+
+<style>
+    .sidebar-content {
+        padding: 20px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .brand {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #ff9ecf;
+        letter-spacing: 1px;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .menu-item {
+        display: block;
+        padding: 12px 15px;
+        background: #ffffff;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #555;
+        font-size: 16px;
+        font-weight: 500;
+        transition: 0.25s;
+        border: 1px solid #f5c2df;
+    }
+
+    .menu-item:hover {
+        background: #ffe7f3;
+        color: #ff4fa9;
+        transform: translateX(5px);
+    }
+
+    /* Halaman yang sedang aktif */
+    .menu-item.active {
+        background: #ffcbec;
+        color: #fff;
+        border-color: #ff9fd3;
+        font-weight: 600;
+    }
+</style>
+
+<script>
+    // Tambahkan "active" pada menu yang sedang dibuka
+    const current = window.location.pathname.split("/").pop();
+    document.querySelectorAll(".menu-item").forEach(link => {
+        if (link.getAttribute("href") === current) {
+            link.classList.add("active");
+        }
+    });
+</script>

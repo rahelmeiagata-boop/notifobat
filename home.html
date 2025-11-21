@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - MedMinder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <div class="sidebar" data-include="sidebar"></div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- HEADER -->
+      <div class="header">
+        <h1 class="header-title">Halo, <span id="userName">Pengguna</span></h1>
+        <p class="header-sub">Gimana kabarmu hari ini?</p>
+      </div>
+
+      <!-- OBAT HARI INI -->
+      <div id="homeMedCard"></div>
+
+      <!-- MOOD HARI INI -->
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-top:0">Mood Hari Ini</h3>
+
+        <div class="mood-row">
+
+          <div class="mood-emoji">
+            <span class="mood" data-value="senang">😊</span>
+            <span class="mood" data-value="normal">🙂</span>
+            <span class="mood" data-value="biasa">😐</span>
+            <span class="mood" data-value="sedih">😞</span>
+            <span class="mood" data-value="stress">😢</span>
+          </div>
+
+          <div>
+            <a href="mood.html" class="btn btn-secondary">Isi Mood</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT INCLUDE -->
+  <script src="scripts/includeSidebar.js"></script>
+  <script src="scripts/meds.js"></script>
+
+  <!-- MOOD SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* Load Profile Name */
+      const saved = JSON.parse(localStorage.getItem("medminder_profile") || "{}");
+      document.getElementById("userName").textContent = saved.name || "Pengguna";
+
+      /* Mood Click Handler */
+      const moodButtons = document.querySelectorAll(".mood");
+
+      const messages = {
+        senang: "Senangnya kamu bahagia hari ini! Tetap semangat ya 💗",
+        normal: "Semoga harimu lancar sepanjang hari 💛",
+        biasa: "Hari yang biasa itu oke banget kok 💙",
+        sedih: "Nggak apa-apa sedih sedikit... Kamu kuat 💕",
+        stress: "Istirahat sebentar ya, kamu perlu tenang 🤍"
+      };
+
+      moodButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mood = btn.dataset.value;
+
+          localStorage.setItem("todayMood", mood);
+          alert(messages[mood] || "Mood tersimpan 💗");
+
+          window.location.href = "home.html";
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
